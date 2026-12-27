@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para minha Mor ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tone.js for optional background music -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        cursive: ['Pacifico', 'cursive'],
+                        handwriting: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#880808', // Blood/Christmas red
+                            light: '#ffe4e6', // Rose 100
+                            gold: '#fbbf24', // Amber 400
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'open-envelope': 'openEnvelope 1s ease-forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            background: linear-gradient(135deg, #4a0404 0%, #7a0b1c 50%, #4a0404 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Particles container */
+        #particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            opacity: 0;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255,255,255,0.4);
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(110vh) translateX(var(--drift, 20px)) rotate(360deg); opacity: 0; }
+        }
+
+        /* Modern Click Effect */
+        .click-effect-container {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+        }
+        .modern-heart {
+            position: absolute;
+            color: #f43f5e;
+            font-size: 1.8rem;
+            transform: translate(-50%, -50%) scale(0);
+            animation: modernHeartBeat 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            filter: drop-shadow(0 0 10px rgba(244,63,94,0.8));
+        }
+        @keyframes modernHeartBeat {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: translate(-50%, -60px) scale(1.2) rotate(var(--rot, 0deg)); opacity: 1; }
+            100% { transform: translate(-50%, -100px) scale(1) rotate(var(--rot, 0deg)); opacity: 0; }
+        }
+        .modern-sparkle {
+            position: absolute;
+            border-radius: 50%;
+            width: 8px;
+            height: 8px;
+            transform: translate(-50%, -50%);
+            animation: sparkleBurst 0.6s ease-out forwards;
+        }
+        @keyframes sparkleBurst {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
+        }
+
+        /* Envelope CSS Art */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            margin: 60px auto 280px auto;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.02);
+        }
+        
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #d93838;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #e04a4a;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out, z-index 0s 0.3s;
+            z-index: 4;
+        }
+
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .letter {
+            position: absolute;
+            background: #fffdf5;
+            width: 300px;
+            height: 200px;
+            top: 10px;
+            left: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.8s ease-in-out, height 0.8s ease-in-out, z-index 0s 0.4s;
+            z-index: 2;
+            padding: 25px 20px;
+            color: #333;
+            /* Lined paper effect */
+            background-image: repeating-linear-gradient(transparent, transparent 29px, #d4c5b9 29px, #d4c5b9 30px, transparent 30px);
+            background-size: 100% 30px;
+            background-attachment: local;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-90px);
+            height: 480px;
+            z-index: 5;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 130px solid #cc2b2b;
+            z-index: 3;
+        }
+        
+        .front-sides {
+            position: absolute;
+            top:0;
+            left:0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            background: linear-gradient(to right, transparent 50%, #bf2222 50%);
+            clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7a0b1c;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: transform 0.4s, opacity 0.4s;
+        }
+        .envelope-wrapper.open .envelope-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.5); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(251, 191, 36, 0.8); }
+
+        /* Gift Animation */
+        .gift-box { cursor: pointer; transition: transform 0.2s; }
+        .gift-box:hover { transform: scale(1.05) rotate(-2deg); }
+        .gift-opening { animation: popOut 0.8s forwards; pointer-events: none; }
+        @keyframes popOut {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2) rotate(5deg); opacity: 1; filter: brightness(1.5); }
+            100% { transform: scale(2); opacity: 0; filter: brightness(2); }
+        }
+
+        .hide { display: none !important; }
+        .fade-in { animation: fadeIn 1s ease-in forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .reason-card {
+            transition: all 0.3s ease;
+        }
+        .reason-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-white selection:bg-rose-500 selection:text-white">
+
+    <!-- Particles Background -->
+    <div id="particles"></div>
+
+    <!-- AUDIO ELEMENT / TONE.JS LOGIC -->
+    <!-- Music is generated via code so it doesn't break, toggle is in the header -->
+
+    <!-- ================= INTRO SCREEN ================= -->
+    <div id="intro-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-red-900 via-red-950 to-black transition-opacity duration-1000 overflow-hidden">
+        
+        <!-- Efeitos de luzes brilhantes ao fundo -->
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-red-600/30 rounded-full blur-[80px] animate-pulse-slow pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-rose-500/20 rounded-full blur-[100px] animate-pulse-slow pointer-events-none" style="animation-delay: 1.5s;"></div>
+
+        <div class="text-center px-6 py-10 md:p-12 max-w-2xl mx-auto flex flex-col items-center animate-fade-in relative z-10 glass-dark rounded-[2.5rem] border border-rose-500/20 shadow-[0_0_50px_rgba(244,63,94,0.1)] m-4">
+            <!-- Decorative Tree SVG -->
+            <svg class="w-24 h-24 text-brand-gold mb-6 animate-pulse-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                <!-- Tree shape overlay -->
+                <path fill="currentColor" stroke="none" d="M12 5L19 14H15L20 21H4L9 14H5L12 5Z"></path>
+            </svg>
+
+            <h1 class="font-cursive text-5xl md:text-7xl text-brand-light drop-shadow-lg mb-6">
+                Feliz Natal,<br><span class="text-brand-gold">meu Amor! ❤️</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-rose-200 mb-10 font-light leading-relaxed">
+                Talvez esse presente tenha chegado um tiquinho atrasado, mas tudo bem pq meu amor por você nunca chega atrasado ksksks. Preparei cada detalhe pensando em você, Mor. 🎄✨
+            </p>
+
+            <button id="open-gift-btn" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-red-900 bg-brand-gold rounded-full shadow-[0_0_20px_rgba(251,191,36,0.5)] hover:shadow-[0_0_30px_rgba(251,191,36,0.8)] transition-all duration-300 transform hover:-translate-y-1">
+                <span class="mr-2 text-xl group-hover:animate-wiggle inline-block">🎁</span>
+                Abrir meu presente
+                <div class="absolute inset-0 h-full w-full rounded-full border-2 border-yellow-200 opacity-0 group-hover:animate-ping"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MAIN APP CONTENT ================= -->
+    <div id="main-app" class="hide flex-col min-h-screen relative z-10 p-4 md:p-8 max-w-5xl mx-auto">
+        
+        <!-- Header & Navigation -->
+        <header class="flex flex-col items-center mb-8 relative">
+            <button id="music-toggle" class="absolute top-0 right-0 p-3 glass rounded-full text-brand-gold hover:text-white transition-colors" title="Ligar/Desligar Música">
+                <i class="fas fa-music"></i>
+            </button>
+            
+            <h2 class="font-cursive text-4xl text-brand-gold mt-4 mb-8 drop-shadow-md">Para Yohana 💖</h2>
+            
+            <nav class="flex flex-wrap justify-center gap-3 w-full">
+                <button onclick="switchTab('messages')" id="nav-messages" class="nav-btn active px-6 py-3 rounded-full glass font-semibold transition-all duration-300 hover:bg-rose-500/30 text-rose-100 shadow-lg border border-rose-400/30">
+                    <i class="fas fa-heart mr-2"></i> Mensagens
+                </button>
+                <button onclick="switchTab('letter')" id="nav-letter" class="nav-btn px-6 py-3 rounded-full glass font-semibold transition-all duration-300 hover:bg-rose-500/30 text-rose-100 shadow-lg border border-transparent">
+                    <i class="fas fa-envelope mr-2"></i> Cartinha
+                </button>
+                <button onclick="switchTab('reasons')" id="nav-reasons" class="nav-btn px-6 py-3 rounded-full glass font-semibold transition-all duration-300 hover:bg-rose-500/30 text-rose-100 shadow-lg border border-transparent">
+                    <i class="fas fa-list-ol mr-2"></i> Motivos
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow flex flex-col items-center w-full relative">
+            
+            <!-- TAB 1: MENSAGENS -->
+            <section id="tab-messages" class="w-full flex flex-col items-center justify-center animate-fade-in py-10">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-cursive text-brand-light">Mensagens para meu Amor 💌</h3>
+                    <p class="text-rose-300 text-sm mt-2">Clique na mensagem para sentir o coração bater ou peça uma nova!</p>
+                </div>
+                
+                <div id="message-card" class="glass w-full max-w-lg p-8 md:p-12 rounded-3xl cursor-pointer relative group overflow-hidden transition-all duration-500 hover:scale-[1.02] shadow-[0_10px_40px_rgba(0,0,0,0.3)] border border-rose-400/20">
+                    <!-- Decoratives inside card -->
+                    <div class="absolute top-[-20px] left-[-20px] text-6xl text-rose-500/10 rotate-[-15deg]"><i class="fas fa-heart"></i></div>
+                    <div class="absolute bottom-[-10px] right-[-10px] text-4xl text-rose-500/20 rotate-[15deg]"><i class="fas fa-star"></i></div>
+                    
+                    <p id="message-text" class="text-xl md:text-2xl text-center font-medium text-white leading-relaxed relative z-10 transition-opacity duration-300">
+                        Mor, você é uma das partes mais bonitas da minha vida.
+                    </p>
+                </div>
+
+                <button id="new-msg-btn" class="mt-8 px-6 py-3 bg-rose-600 hover:bg-rose-500 text-white rounded-full font-bold shadow-lg transition-all transform hover:-translate-y-1 hover:shadow-rose-500/50 flex items-center">
+                    <i class="fas fa-sync-alt mr-2"></i> Quero outra mensagem ❤️
+                </button>
+            </section>
+
+            <!-- TAB 2: CARTINHA -->
+            <section id="tab-letter" class="w-full hidden flex-col items-center justify-center animate-fade-in py-10">
+                <div class="text-center mb-10">
+                    <h3 class="text-3xl font-cursive text-brand-light">Uma cartinha para você, Mor 💌</h3>
+                    <p class="text-rose-300 text-sm mt-2">Toque no envelope para abrir.</p>
+                </div>
+
+                <!-- Envelope Art -->
+                <div class="envelope-wrapper" id="envelope">
+                    <div class="envelope">
+                        <div class="front-sides"></div>
+                        <div class="flap"></div>
+                        <div class="envelope-seal"><i class="fas fa-heart"></i></div>
+                        <div class="letter text-left relative z-0">
+                            <!-- Scrollable area inside the letter -->
+                            <div class="h-full overflow-y-auto pr-2 pb-6 custom-scrollbar">
+                                <p class="font-handwriting text-[1.4rem] text-slate-800 whitespace-pre-wrap" style="line-height: 30px; margin-top: -3px;">Morr primeiramente eu te amooo, e quero so pedir desculpas por nao te dar um presente melhor, e como vc me falou ontem q queria me dar um presente de Natal nao precisa, pq meu presente ja e vcc tlg, e eu tbm quero desejar ai um feliz Natal atrasada para toda sua familia. E eu to escrevendo essa carta no exato momento que vc falou que esta com insolacao e quero desejar melhoras pq eu nao posso fazer nada infelizmente 😭😭😭, queria estar ai contigo agr msm te enchendo de beijos e esquece vc ta toda vermelha eu ia acabar fazendo arder ainda mais..., mais eu so queria estar ai pra ficar comm vc msm, pq sua presenca e oq importa, e por ultimo desculpa as letras estarem sem acentuo pq eu estou escrevendo pelo teclado do computador, e eu nao uso acentuo... Resumindo Eu te amoooooo e eu peco desculpas que eu nao te dei um presente bomm 😭.</p>
+                                <div class="text-right mt-4 mr-2">
+                                    <i class="fas fa-heart text-red-500 animate-pulse text-2xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="front"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: 1000 MOTIVOS -->
+            <section id="tab-reasons" class="w-full hidden flex-col items-center animate-fade-in py-4">
+                <div class="text-center mb-8">
+                    <h3 class="text-3xl font-cursive text-brand-gold">10 motivos pelos quais eu te amo, Mor ❤️</h3>
+                    <p class="text-rose-200 text-sm mt-2">Leia com carinho...</p>
+                </div>
+
+                <div id="reasons-container" class="w-full max-w-2xl flex flex-col gap-4">
+                    <!-- Reasons injected here via JS -->
+                </div>
+
+                <!-- Surprise Section (Hidden initially) -->
+                <div id="surprise-section" class="hidden flex-col items-center w-full mt-12 animate-fade-in text-center p-8 glass rounded-3xl border border-yellow-400/30">
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-brand-gold mb-4 drop-shadow-md">
+                        KKKKKK, VOCÊ ACHOU QUE SERIA SÓ 10? ❤️
+                    </h2>
+                    <p class="text-lg md:text-xl text-rose-100 mb-8 max-w-lg mx-auto">
+                        Mor, eu poderia passar a eternidade tentando explicar todos os motivos pelos quais eu te amo, e ainda assim não seriam suficientes... 
+                    </p>
+                    <button id="load-more-reasons-btn" class="px-8 py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold rounded-full shadow-lg hover:shadow-pink-500/50 hover:scale-105 transition-all text-lg">
+                        Descobrir mais motivos 💗
+                    </button>
+                    <p class="text-xs text-rose-300 mt-4 opacity-70">(Prepare-se, tem mais de 1000!)</p>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="mt-12 text-center py-6 border-t border-white/10">
+            <p class="text-sm text-rose-300">
+                Feito com todo o amor do mundo para a minha Mor.<br>
+                <span class="font-semibold text-brand-gold mt-2 block">Você é meu melhor presente de Natal. 🎄❤️</span>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATA & GENERATORS
+        // ==========================================
+
+        // 50+ Romantic Messages Array
+        const romanticMessages = [
+            "Mor, você é uma das partes mais bonitas da minha vida.",
+            "Se eu pudesse escolher de novo, escolheria você em todas as vidas.",
+            "Seu sorriso tem um jeito inexplicável de melhorar meus dias.",
+            "Meu lugar favorito sempre vai ser onde você estiver.",
+            "Você é meu presente favorito, e nem precisei esperar o Papai Noel.",
+            "Amo o jeito que a gente se entende só com um olhar.",
+            "Você é a notificação favorita do meu celular.",
+            "Cada momento com você vira uma lembrança perfeita.",
+            "Eu te amo mais do que as palavras conseguem explicar.",
+            "Você é a razão do meu sorriso bobo do nada.",
+            "Só de pensar em você meu coração já acelera.",
+            "Sua voz é a minha música favorita, ksksk.",
+            "Estar com você é como estar em casa, seguro e feliz.",
+            "Amo cada detalhe seu, até aqueles que você acha que são defeitos.",
+            "Você me faz querer ser alguém melhor todos os dias.",
+            "Meu amor por você é maior que a preguiça de acordar cedo.",
+            "Seu abraço é o único lugar que eu quero estar no fim do dia.",
+            "Você é a coincidência mais linda que já me aconteceu.",
+            "Com você, até ficar sem fazer nada é incrível.",
+            "Mor, você deixa tudo mais colorido e feliz.",
+            "Prometo te amar até quando você estiver chata (o que é quase impossível).",
+            "Sua beleza me deixa sem palavras, mas seu coração me ganhou de vez.",
+            "Você tem a luz mais linda que eu já vi em alguém.",
+            "Amo o jeito que você ri das minhas piadas sem graça.",
+            "Você é o sonho que eu nem sabia que tinha.",
+            "Perto de você, o tempo passa rápido demais.",
+            "Eu amo você de um jeito tão natural e verdadeiro.",
+            "Meu coração é totalmente, completamente e inteiramente seu.",
+            "Você é o 'bom dia' que eu quero receber pro resto da vida.",
+            "Eu guardo cada momento nosso como se fosse um tesouro.",
+            "Seu cheirinho é a melhor coisa do universo.",
+            "Não existe nada no mundo que eu ame mais do que você.",
+            "Você faz a vida parecer muito mais leve e gostosa.",
+            "Até as estrelas perdem o brilho quando você sorri.",
+            "Eu amo a gente. Amo quem somos quando estamos juntos.",
+            "Mor, você é a dona de todos os meus pensamentos.",
+            "Cada beijo seu me faz flutuar um pouquinho.",
+            "Você é meu anjo, minha paz, meu tudo.",
+            "Tudo o que eu preciso está nesse seu sorriso lindo.",
+            "Você é a página mais linda que o destino escreveu na minha vida.",
+            "Amo como você consegue ser fofa e incrivelmente linda ao mesmo tempo.",
+            "Minha sorte grande foi ter esbarrado em você.",
+            "Meu amor por você cresce a cada segundo que passa.",
+            "Só você sabe como me deixar completamente apaixonado.",
+            "Eu te escolheria entre bilhões de pessoas, sem pensar duas vezes.",
+            "Você é meu ponto de paz nesse mundo louco.",
+            "Se o amor tivesse um rosto, com certeza seria o seu.",
+            "Amo como a gente se completa de um jeito tão nosso.",
+            "Eu amo te amar, Mor. Simples assim."
+        ];
+
+        let lastMessageIndex = -1;
+
+        // 1000 Reasons Generator Logic
+        // The first 10 as requested
+        const initialReasons = [
+            "Porque seu sorriso é maravilhoso.",
+            "Porque você consegue deixar meus dias melhores.",
+            "Porque seu jeitinho é único.",
+            "Porque amo conversar com você.",
+            "Porque você é especial para mim.",
+            "Porque até as pequenas coisas ficam melhores com você.",
+            "Porque seu carinho me faz bem.",
+            "Porque você me faz sorrir sem perceber.",
+            "Porque gosto de cada detalhe seu.",
+            "Porque simplesmente amo você."
+        ];
+
+        // Building blocks for generating the other 991 reasons dynamically so the file isn't huge
+        const prefix = ["Porque ", "Pelo fato de que ", "Simplesmente porque ", "Pela forma como ", "Porque eu amo quando "];
+        const subject = ["você ", "o seu sorriso ", "o seu abraço ", "o seu olhar ", "o seu jeito ", "a sua voz ", "o seu carinho ", "a nossa vibe "];
+        const action = [
+            "me faz feliz demais.", "ilumina o meu dia inteiro.", "me deixa completamente bobo.", 
+            "é a coisa mais linda do mundo.", "me acalma quando tô estressado.", "é perfeito pra mim.",
+            "me faz rir atoa.", "me transmite muita paz.", "é viciante.", "me entende como ninguém.",
+            "me faz sentir especial.", "me dá vontade de te beijar toda hora.", "me faz esquecer dos problemas.",
+            "combina direitinho comigo.", "é o motivo da minha felicidade.", "é incrivelmente fofo."
+        ];
+        
+        const extraSlangs = [" tlgd?", " ksksks.", " ❤️", " 😍", " demais.", " tipo muito."];
+
+        const allReasons = [...initialReasons];
+        
+        // Generate up to 1005 to be safe
+        function generateReasons() {
+            let count = 11;
+            while (allReasons.length < 1002) {
+                // Pick random parts
+                const p = prefix[Math.floor(Math.random() * prefix.length)];
+                let s = subject[Math.floor(Math.random() * subject.length)];
+                const a = action[Math.floor(Math.random() * action.length)];
+                
+                // Adjust grammar slightly based on rules
+                if (p === "Porque eu amo quando ") {
+                    s = "você "; // Force 'você' after 'quando' for better flow
+                }
+                
+                let reason = `${p}${s}${a}`;
+                
+                // Randomly add slang to some, but not all (about 20% of the time)
+                if (Math.random() < 0.2) {
+                    reason = reason.replace(".", extraSlangs[Math.floor(Math.random() * extraSlangs.length)]);
+                }
+                
+                // Ensure unique(ish) consecutive items to avoid obvious repetition
+                if (allReasons[allReasons.length-1] !== reason) {
+                    allReasons.push(reason);
+                }
+            }
+        }
+        generateReasons();
+
+        // ==========================================
+        // 2. UI INTERACTIONS
+        // ==========================================
+
+        const introScreen = document.getElementById('intro-screen');
+        const mainApp = document.getElementById('main-app');
+        const openGiftBtn = document.getElementById('open-gift-btn');
+        
+        // Setup modern particles (bokeh orbs + emojis)
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['❄️', '✨', '❤️', '🌟'];
+            for(let i=0; i<50; i++) {
+                let div = document.createElement('div');
+                
+                // Mix between glowing bokeh dots and emoji shapes for a modern look
+                if(Math.random() > 0.4) {
+                    div.className = 'particle text-xs md:text-sm';
+                    div.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    if(div.innerText === '❤️') div.style.color = '#f43f5e';
+                    if(div.innerText === '🌟' || div.innerText === '✨') div.style.color = '#fbbf24';
+                } else {
+                    div.className = 'particle rounded-full bg-white/30 backdrop-blur-sm';
+                    const size = Math.random() * 6 + 2;
+                    div.style.width = `${size}px`;
+                    div.style.height = `${size}px`;
+                    div.style.boxShadow = '0 0 10px rgba(255,255,255,0.4)';
+                }
+
+                div.style.left = `${Math.random() * 100}vw`;
+                // Deslocamento horizontal aleatório (drift)
+                div.style.setProperty('--drift', `${(Math.random() - 0.5) * 100}px`);
+                div.style.animationDuration = `${Math.random() * 12 + 8}s`;
+                // Negative delay so they are already on screen when page loads!
+                div.style.animationDelay = `${Math.random() * -15}s`; 
+                container.appendChild(div);
+            }
+        }
+
+        // Modern Click Hearts & Sparkles Effect
+        document.addEventListener('click', (e) => {
+            // Evita criar corações se clicar em botões, links ou dentro da área de texto da carta
+            if(e.target.closest('.letter') || e.target.closest('button') || e.target.closest('a')) return;
+
+            const container = document.createElement('div');
+            container.className = 'click-effect-container';
+            container.style.left = `${e.clientX}px`;
+            container.style.top = `${e.clientY}px`;
+            
+            // Main floating heart
+            const heart = document.createElement('div');
+            heart.className = 'modern-heart';
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            // Rotação aleatória para um visual mais natural
+            const rot = Math.floor(Math.random() * 40) - 20; 
+            heart.style.setProperty('--rot', `${rot}deg`);
+            container.appendChild(heart);
+
+            // Explosive sparkles
+            const colors = ['#fbbf24', '#f43f5e', '#ffffff'];
+            for(let i=0; i<5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'modern-sparkle';
+                const angle = (Math.random() * Math.PI * 2);
+                const distance = 30 + Math.random() * 40; // explode outward
+                sparkle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                sparkle.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+                sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                sparkle.style.boxShadow = `0 0 8px ${sparkle.style.background}`;
+                container.appendChild(sparkle);
+            }
+            
+            document.body.appendChild(container);
+            setTimeout(() => container.remove(), 1000);
+        });
+
+        // Gift Opening
+        openGiftBtn.addEventListener('click', () => {
+            // Animate button
+            openGiftBtn.classList.add('gift-opening');
+            
+            // Start Music if not started
+            initMusic();
+
+            setTimeout(() => {
+                introScreen.style.opacity = '0';
+                setTimeout(() => {
+                    introScreen.classList.add('hide');
+                    mainApp.classList.remove('hide');
+                    mainApp.classList.add('flex');
+                }, 1000);
+            }, 600);
+        });
+
+        // Tabs Logic
+        function switchTab(tabId) {
+            // Hide all tabs
+            ['messages', 'letter', 'reasons'].forEach(id => {
+                document.getElementById(`tab-${id}`).classList.add('hidden');
+                document.getElementById(`tab-${id}`).classList.remove('flex');
+                document.getElementById(`nav-${id}`).classList.remove('border-rose-400/50', 'bg-rose-500/20');
+                document.getElementById(`nav-${id}`).classList.add('border-transparent');
+            });
+            
+            // Show active
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('flex');
+            document.getElementById(`nav-${tabId}`).classList.remove('border-transparent');
+            document.getElementById(`nav-${tabId}`).classList.add('border-rose-400/50', 'bg-rose-500/20');
+        }
+
+        // --- TAB 1: Messages ---
+        const msgText = document.getElementById('message-text');
+        const newMsgBtn = document.getElementById('new-msg-btn');
+        const msgCard = document.getElementById('message-card');
+
+        function showNewMessage() {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * romanticMessages.length);
+            } while (newIndex === lastMessageIndex && romanticMessages.length > 1);
+            
+            lastMessageIndex = newIndex;
+            
+            // Fade out
+            msgText.style.opacity = 0;
+            setTimeout(() => {
+                msgText.innerText = romanticMessages[newIndex];
+                msgText.style.opacity = 1;
+            }, 300);
+            
+            // Small pop effect on card
+            msgCard.style.transform = 'scale(0.98)';
+            setTimeout(() => msgCard.style.transform = 'scale(1.02)', 150);
+            setTimeout(() => msgCard.style.transform = '', 300);
+        }
+
+        newMsgBtn.addEventListener('click', showNewMessage);
+        msgCard.addEventListener('click', showNewMessage);
+
+        // --- TAB 2: Letter ---
+        const envelope = document.getElementById('envelope');
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+        });
+
+        // --- TAB 3: Reasons ---
+        const reasonsContainer = document.getElementById('reasons-container');
+        const surpriseSection = document.getElementById('surprise-section');
+        const loadMoreBtn = document.getElementById('load-more-reasons-btn');
+        let currentReasonIndex = 0;
+        let reasonsInterval;
+        let isShowingInitial10 = false;
+
+        function createReasonCard(number, text) {
+            const div = document.createElement('div');
+            div.className = 'reason-card glass w-full p-4 rounded-xl flex items-start animate-fade-in border-l-4 border-brand-gold';
+            div.innerHTML = `
+                <span class="font-bold text-brand-gold text-xl mr-3 min-w-[40px]">#${number}</span>
+                <p class="text-white text-lg">${text}</p>
+            `;
+            return div;
+        }
+
+        function startInitialReasons() {
+            if(isShowingInitial10) return;
+            isShowingInitial10 = true;
+            reasonsContainer.innerHTML = '';
+            currentReasonIndex = 0;
+            surpriseSection.classList.add('hidden');
+            surpriseSection.classList.remove('flex');
+
+            function showNext() {
+                if (currentReasonIndex < 10) {
+                    const card = createReasonCard(currentReasonIndex + 1, allReasons[currentReasonIndex]);
+                    reasonsContainer.appendChild(card);
+                    currentReasonIndex++;
+                    
+                    // Auto scroll to bottom
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    
+                    setTimeout(showNext, 1200); // delay between reasons appearing
+                } else {
+                    // Show surprise!
+                    setTimeout(() => {
+                        surpriseSection.classList.remove('hidden');
+                        surpriseSection.classList.add('flex');
+                        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    }, 1000);
+                }
+            }
+            showNext();
+        }
+
+        // Trigger reasons generation when tab is clicked
+        document.getElementById('nav-reasons').addEventListener('click', () => {
+            if(currentReasonIndex === 0) {
+                startInitialReasons();
+            }
+        });
+
+        // Load More Reasons (Pagination)
+        loadMoreBtn.addEventListener('click', () => {
+            // Load 20 at a time to prevent lag
+            const limit = Math.min(currentReasonIndex + 20, 1001); // Stop at 1001 exactly!
+            
+            for(let i = currentReasonIndex; i < limit; i++) {
+                const card = createReasonCard(i + 1, allReasons[i]);
+                reasonsContainer.appendChild(card);
+            }
+            currentReasonIndex = limit;
+            
+            if(currentReasonIndex >= 1001) {
+                loadMoreBtn.innerText = "Eu amo infinitamente mais ❤️";
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        });
+
+
+        // ==========================================
+        // 3. AUDIO SYSTEM (Tone.js)
+        // ==========================================
+        let musicStarted = false;
+        let isMusicPlaying = false;
+        let transportEventId;
+
+        async function initMusic() {
+            if(musicStarted) return;
+            try {
+                await Tone.start();
+                musicStarted = true;
+                
+                // Create a very gentle, music-box like synth
+                const synth = new Tone.PolySynth(Tone.FMSynth, {
+                    harmonicity: 3,
+                    modulationIndex: 10,
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.05, decay: 0.2, sustain: 0.1, release: 1.5 },
+                    modulation: { type: "square" },
+                    modulationEnvelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.2 }
+                }).toDestination();
+                
+                // Lower volume significantly to be just background ambiance
+                synth.volume.value = -25; 
+
+                // Simple romantic arpeggio (C major 7 / Am9 feel)
+                const notes = ["C5", "G5", "B5", "E6", "A5", "E5", "G5", "C6"];
+                let noteIndex = 0;
+
+                transportEventId = Tone.Transport.scheduleRepeat((time) => {
+                    synth.triggerAttackRelease(notes[noteIndex % notes.length], "8n", time);
+                    noteIndex++;
+                }, "4n"); // Plays a note every quarter note duration
+
+                Tone.Transport.bpm.value = 75; // Slow, relaxing tempo
+                
+                toggleMusic(true); // Start playing immediately after init
+            } catch (e) {
+                console.log("Audio couldn't start (maybe policy issue):", e);
+            }
+        }
+
+        function toggleMusic(forcePlay = null) {
+            if(!musicStarted) return;
+            
+            if(forcePlay !== null) {
+                isMusicPlaying = forcePlay;
+            } else {
+                isMusicPlaying = !isMusicPlaying;
+            }
+
+            const btnIcon = document.querySelector('#music-toggle i');
+            
+            if(isMusicPlaying) {
+                Tone.Transport.start();
+                btnIcon.classList.remove('fa-music-slash');
+                btnIcon.classList.add('fa-music');
+                btnIcon.classList.add('text-brand-gold');
+                btnIcon.classList.remove('text-gray-400');
+            } else {
+                Tone.Transport.pause();
+                btnIcon.classList.add('fa-music-slash');
+                btnIcon.classList.remove('fa-music');
+                btnIcon.classList.remove('text-brand-gold');
+                btnIcon.classList.add('text-gray-400');
+            }
+        }
+
+        document.getElementById('music-toggle').addEventListener('click', () => toggleMusic());
+
+        // Initial setup for default tab highlight
+        document.getElementById('nav-messages').classList.add('border-rose-400/50', 'bg-rose-500/20');
+        
+        // Start particles immediately so they show on the intro screen
+        createParticles();
+
+    </script>
+</body>
+</html>
